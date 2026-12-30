@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Steady Physiotherapy, where does it hurt? (sample)</title>
+<meta name="description" content="Sample physiotherapy clinic site. Tap where it hurts to see what a first assessment looks at, then book a visit.">
+<link rel="canonical" href="https://jay87-jpg.github.io/steady-physio/">
+<meta property="og:title" content="Steady Physiotherapy (sample)">
+<meta property="og:description" content="Tap where it hurts and see what a first visit covers. Sample site.">
+<meta name="theme-color" content="#1B3A5B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Physiotherapy","name":"Steady Physiotherapy (sample)","description":"Sample site for a physiotherapy clinic. Replace with real details before launch."}</script>
+<style>
+:root{--ink:#1B3A5B;--blue:#DCE8F2;--blue2:#B7CFE3;--paper:#FFFFFF;--coral:#E86A5B;--grey:#4D5B69}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 20px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--ink);color:#fff;padding:10px 16px;z-index:9}
+.skip:focus{top:12px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.logo{font-weight:700;font-size:22px}
+.logo small{display:block;font-weight:400;font-size:15px;color:var(--grey)}
+.book{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
+.note{background:var(--blue);font-size:16px;padding:10px 16px;text-align:center}
+.finder{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;padding:40px 0 70px;align-items:start}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+.intro{font-size:22px;color:var(--grey);margin:14px 0 26px;max-width:32ch}
+.body{position:relative;width:min(340px,100%);margin:0 auto}
+.body svg{width:100%;height:auto}
+.body svg .skin{fill:var(--blue);stroke:var(--ink);stroke-width:3}
+.spot{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:3px solid var(--ink);background:rgba(255,255,255,.85);cursor:pointer;display:grid;place-items:center;padding:0}
+.spot::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.spot[aria-pressed=true]{border-color:var(--coral);background:#fff}
+.spot[aria-pressed=true]::after{background:var(--coral);box-shadow:0 0 0 0 rgba(232,106,91,.6);animation:ping 1.4s ease-out infinite}
+@keyframes ping{to{box-shadow:0 0 0 18px rgba(232,106,91,0)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips button{min-height:46px;padding:0 16px;border-radius:23px;border:2px solid var(--blue2);background:#fff;cursor:pointer;font-size:17px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{background:var(--blue);border-radius:28px;padding:clamp(22px,3vw,36px);min-height:420px}
+.panel h2{font-size:36px;line-height:1.1;margin:0 0 6px}
+.panel .area{color:#A8382B;font-weight:700;font-size:17px;margin:0 0 4px}
+.panel h3{font-size:20px;margin:22px 0 6px}
+.panel ul{margin:0;padding-left:22px}
+.panel li{margin:4px 0}
+.panel .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;border-radius:27px;font-weight:700;text-decoration:none;font-size:18px}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-line{border:2px solid var(--ink);color:var(--ink);background:#fff}
+.panel.swap{animation:swap .3s ease}
+@keyframes swap{from{opacity:.2;transform:translateY(8px)}}
+.warn{font-size:16px;color:var(--grey);margin-top:18px;border-left:4px solid var(--coral);padding-left:12px}
+.visit{background:var(--ink);color:#fff;padding:70px 0}
+.visit h2{font-size:clamp(32px,4.5vw,50px);margin:0 0 34px;line-height:1.1}
+.visit ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;counter-reset:v}
+.visit li{counter-increment:v}
+.visit li::before{content:counter(v);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);font-weight:700;font-size:24px;margin-bottom:14px}
+.visit b{display:block;font-size:24px;margin-bottom:6px}
+.visit p{color:#D6E1EC;margin:0}
+.contact{padding:70px 0 90px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.contact h2{font-size:clamp(32px,4.5vw,50px);margin:0 0 14px;line-height:1.1}
+.tel{font-size:clamp(28px,6vw,44px);font-weight:700;color:var(--ink);text-decoration:none;display:inline-block;margin:6px 0}
+.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
+.facts dt{color:var(--grey)}
+.facts dd{margin:0;font-weight:700}
+form{display:grid;gap:14px;background:var(--blue);border-radius:28px;padding:28px}
+form label{font-weight:700;font-size:17px;display:grid;gap:6px}
+form input,form select{min-height:54px;border:2px solid var(--blue2);border-radius:14px;padding:0 14px;font:inherit;background:#fff;color:var(--ink)}
+form button{min-height:56px;border:0;border-radius:28px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+.fmsg{font-size:17px;font-weight:700;margin:0}
+.fmsg:empty{display:none}
+footer{border-top:1px solid var(--blue2);padding:26px 0 40px;font-size:16px;color:var(--grey)}
+@media (max-width:900px){.finder{grid-template-columns:1fr;gap:30px}.visit ol{grid-template-columns:1fr;gap:26px}.contact{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.pphoto{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:18px;margin:14px 0 4px}
+.pphoto[hidden]{display:none}
+.clinic{padding:70px 0 10px}
+.clinic[hidden]{display:none}
+.clinic h2{font-size:clamp(32px,4.5vw,50px);margin:0 0 24px;line-height:1.1}
+.clinic ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px}
+.clinic figure{margin:0}
+.clinic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;background:var(--blue)}
+.clinic figcaption{margin-top:8px;font-size:18px;color:var(--grey)}
+</style>
+</head>
+<body>
+<a class="skip" href="#finder">Skip to the body map</a>
+<p class="note">Sample site for a made-up clinic. Names and numbers are placeholders. This page is not medical advice.</p>
+<div class="wrap top"><div class="logo">Steady<small>Physiotherapy clinic</small></div><a class="book" href="#contact">Book a visit</a></div>
+<main id="main">
+<section class="wrap finder" id="finder" aria-labelledby="h1">
+  <div>
+    <h1 id="h1">Where does it hurt?</h1>
+    <p class="intro">Tap the spot on the body. You'll see what we look at in a first assessment.</p>
+    <div class="body">
+      <svg viewBox="0 0 200 440" aria-hidden="true">
+        <circle class="skin" cx="100" cy="40" r="28"/>
+        <rect class="skin" x="88" y="66" width="24" height="18" rx="6"/>
+        <path class="skin" d="M56 88 h88 q16 0 18 18 l6 110 q1 12 -10 12 h-8 l-6 -96 v110 h-88 v-110 l-6 96 h-8 q-11 0 -10 -12 l6 -110 q2 -18 18 -18z"/>
+        <path class="skin" d="M62 230 h76 l-4 196 h-28 l-6 -150 l-6 150 h-28z"/>
+      </svg>
+      <button class="spot" style="left:50%;top:16.5%" data-area="neck" aria-label="Neck"></button>
+      <button class="spot" style="left:27%;top:22%" data-area="shoulder" aria-label="Shoulder"></button>
+      <button class="spot" style="left:50%;top:34%" data-area="upper" aria-label="Upper back"></button>
+      <button class="spot" style="left:50%;top:47%" data-area="lower" aria-label="Lower back"></button>
+      <button class="spot" style="left:82%;top:43%" data-area="wrist" aria-label="Elbow and wrist"></button>
+      <button class="spot" style="left:36%;top:55%" data-area="hip" aria-label="Hip"></button>
+      <button class="spot" style="left:62%;top:74%" data-area="knee" aria-label="Knee"></button>
+      <button class="spot" style="left:39%;top:93%" data-area="ankle" aria-label="Ankle and foot"></button>
+    </div>
+    <div class="chips" role="group" aria-label="Or pick from a list">
+      <button data-area="neck">Neck</button><button data-area="shoulder">Shoulder</button><button data-area="upper">Upper back</button><button data-area="lower">Lower back</button><button data-area="wrist">Elbow and wrist</button><button data-area="hip">Hip</button><button data-area="knee">Knee</button><button data-area="ankle">Ankle and foot</button>
+    </div>
+  </div>
+  <div class="panel" id="panel" aria-live="polite">
+    <p class="area" id="p-area">Nothing picked yet</p>
+    <h2 id="p-title">Pick a spot on the body</h2>
+    <p id="p-intro">Each area shows what we check, what treatment can include and what to bring to your first visit.</p>
+    <div id="p-more" hidden>
+      <h3>What we check</h3><ul id="p-check"></ul>
+      <h3>Treatment can include</h3><ul id="p-treat"></ul>
+      <h3>Bring with you</h3><ul id="p-bring"></ul>
+    </div>
+    <div class="acts">
+      <a class="btn btn-ink" href="tel:+910000000000">Call to book</a>
+      <a class="btn btn-line" id="p-wa" href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp the clinic</a>
+    </div>
+    <p class="warn">Sudden, severe pain, numbness or pain after a fall: see a doctor first.</p>
+  </div>
+</section>
+
+<section class="visit" aria-labelledby="h-v">
+  <div class="wrap">
+    <h2 id="h-v">Your first visit has three parts</h2>
+    <ol>
+      <li><b>Talk</b><p>Where it hurts, when it started and what makes it better or worse.</p></li>
+      <li><b>Test</b><p>We watch how you move and test strength and range in the painful area.</p></li>
+      <li><b>Plan</b><p>You leave with a plan and a few exercises, written down.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap clinic" id="clinic" aria-labelledby="h-cl" hidden>
+  <h2 id="h-cl">Inside the clinic</h2>
+  <ul id="clinic-list"></ul>
+</section>
+<section class="wrap contact" id="contact" aria-labelledby="h-c">
+  <div>
+    <h2 id="h-c">Book an assessment</h2>
+    <a class="tel" href="tel:+910000000000">+91 00000 00000</a>
+    <dl class="facts">
+      <dt>Physio</dt><dd>[Name], placeholder</dd>
+      <dt>Address</dt><dd>Add your address</dd>
+      <dt>Hours</dt><dd>Add your hours</dd>
+      <dt>Number</dt><dd>Sample placeholder</dd>
+    </dl>
+  </div>
+  <form id="cb" novalidate>
+    <label for="c-name">Your name<input id="c-name" name="name" autocomplete="name"></label>
+    <label for="c-area">Where it hurts<select id="c-area" name="area"><option value="">Choose one</option><option>Neck</option><option>Shoulder</option><option>Upper back</option><option>Lower back</option><option>Elbow and wrist</option><option>Hip</option><option>Knee</option><option>Ankle and foot</option></select></label>
+    <label for="c-when">Best day to come<input id="c-when" name="when" placeholder="Thursday after 5 pm"></label>
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <button type="submit">Ask for a time on WhatsApp</button>
+    <p class="fmsg" id="fmsg" role="status"></p>
+  </form>
+</section>
+</main>
+<footer><div class="wrap">Steady Physiotherapy is a sample site for a made-up clinic. Nothing here is medical advice.</div></footer>
+<script>
+(() => {
+  const A = {
+    neck:{t:'Neck',c:['How far you can turn and tilt your head','Posture when you sit and work','Whether pain spreads to the arm'],r:['Gentle joint mobilisation','Soft tissue work','Posture and stretching exercises'],b:['Any scan reports','A list of your medicines']},
+    shoulder:{t:'Shoulder',c:['How high you can lift your arm','Strength in each direction','Pain at night or when lying on it'],r:['Shoulder mobility work','Strengthening with bands','Advice on sleeping and lifting'],b:['Scan or X-ray reports','A loose top or vest']},
+    upper:{t:'Upper back',c:['Stiffness between the shoulder blades','Breathing and posture','How long you sit each day'],r:['Joint mobilisation','Stretching and posture work','Desk set-up advice'],b:['Notes from your doctor, if any','Comfortable clothes']},
+    lower:{t:'Lower back',c:['Bending, twisting and standing up','Whether pain goes down the leg','What movements ease it'],r:['Hands-on treatment','Core and hip exercises','Advice for lifting and sitting'],b:['Scan reports','A list of your medicines']},
+    wrist:{t:'Elbow and wrist',c:['Grip strength','Pain when typing, lifting or twisting','Swelling or clicking'],r:['Soft tissue work','Grip and forearm exercises','Taping or support advice'],b:['Any reports','Details of your work or sport']},
+    hip:{t:'Hip',c:['Walking and climbing stairs','Range of movement','Pain when lying on your side'],r:['Mobility work','Strengthening for hip and glutes','Walking advice'],b:['X-ray or scan reports','Shorts or loose trousers']},
+    knee:{t:'Knee',c:['Squatting, stairs and kneeling','Swelling and stability','How the knee tracks when you bend it'],r:['Strengthening around the knee','Balance work','Return to walking or sport'],b:['Surgeon notes, if after surgery','Shorts']},
+    ankle:{t:'Ankle and foot',c:['Balance on one leg','Swelling after a sprain','Walking and footwear'],r:['Balance and strength exercises','Mobility work','Advice on shoes and activity'],b:['The shoes you wear most','Shorts or loose trousers']}
+  };
+  const panel = document.getElementById('panel');
+  const ctrls = [...document.querySelectorAll('[data-area]')];
+  const fill = (id, arr) => { const u = document.getElementById(id); u.innerHTML = ''; arr.forEach(x => { const li = document.createElement('li'); li.textContent = x; u.appendChild(li); }); };
+  const pick = k => {
+    const a = A[k];
+    ctrls.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.area === k)));
+    document.getElementById('p-area').textContent = 'You picked: ' + a.t;
+    document.getElementById('p-title').textContent = a.t + ' pain';
+    document.getElementById('p-intro').textContent = 'A first assessment is needed before any treatment. This is what it usually covers.';
+    fill('p-check', a.c); fill('p-treat', a.r); fill('p-bring', a.b);
+    document.getElementById('p-more').hidden = false;
+    document.getElementById('p-wa').href = 'https://wa.me/910000000000?text=' + encodeURIComponent('Hello, I would like to book an assessment for ' + a.t.toLowerCase() + ' pain.');
+    document.getElementById('c-area').value = a.t;
+    panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
+    if (matchMedia('(max-width: 900px)').matches) panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  };
+  ctrls.forEach(c => { c.setAttribute('aria-pressed', 'false'); c.addEventListener('click', () => pick(c.dataset.area)); });
+  const f = document.getElementById('cb'), m = document.getElementById('fmsg');
+  f.addEventListener('submit', e => {
+    e.preventDefault(); if (f.elements.website.value) return;
+    if (!f.elements.name.value.trim()) { m.textContent = 'Add your name.'; f.elements.name.focus(); return; }
+    const text = `Hello Steady, I would like to book an assessment.\nName: ${f.elements.name.value.trim()}\nArea: ${f.elements.area.value || 'Not sure'}\nBest day: ${f.elements.when.value.trim() || 'Any'}`;
+    try { const all = JSON.parse(localStorage.getItem('steady-requests') || '[]'); all.push({ at: new Date().toISOString(), text }); localStorage.setItem('steady-requests', JSON.stringify(all)); } catch (_) {}
+    window.open('https://wa.me/910000000000?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    m.textContent = 'WhatsApp opened with your request. Press send there to finish.';
+  });
+})();
+</script>
+<script>
+// Photos added by the business in photos.html. Nothing shows until they add some.
+(() => {
+  const mk = (src, alt, cls) => { const i = new Image(); i.src = src; i.alt = alt || ''; if (cls) i.className = cls; i.loading = 'lazy'; i.decoding = 'async'; return i; };
+  fetch('media.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(m => { if (!m) return; const store = Array.isArray(m.store) ? m.store : [], prod = m.products || {};
+const intro = document.getElementById('p-intro'), ph = new Image(); ph.className = 'pphoto'; ph.hidden = true; ph.alt = ''; intro.after(ph);
+    const setPhoto = k => { const p = prod[k]; ph.hidden = !p; if (p) { ph.src = p.photo; ph.alt = 'Treatment for ' + (document.querySelector(`.chips [data-area="${k}"]`) || {}).textContent; } };
+    document.addEventListener('click', e => { const c = e.target.closest('[data-area]'); if (c) setPhoto(c.dataset.area); });
+    const on = document.querySelector('.chips [aria-pressed="true"]'); if (on) setPhoto(on.dataset.area);
+    if (!store.length) return;
+    const ul = document.getElementById('clinic-list');
+    store.forEach(s => { const li = document.createElement('li'), fig = document.createElement('figure'); fig.appendChild(mk(s.photo, s.caption || 'Steady clinic')); if (s.caption) { const c = document.createElement('figcaption'); c.textContent = s.caption; fig.appendChild(c); } li.appendChild(fig); ul.appendChild(li); });
+    document.getElementById('clinic').hidden = false;
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>
