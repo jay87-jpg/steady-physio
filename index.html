@@ -1,189 +1,340 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Steady Physiotherapy, where does it hurt? (sample)</title>
-<meta name="description" content="Sample physiotherapy clinic site. Tap where it hurts to see what a first assessment looks at, then book a visit.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steady Physiotherapy | Physio clinic in Himayatnagar, Hyderabad</title>
+<meta name="description" content="Physiotherapy for neck, back, shoulder, knee and sports injuries in Himayatnagar, Hyderabad. Tap where it hurts to see what a first assessment covers. Call +91 86886 70527.">
 <link rel="canonical" href="https://jay87-jpg.github.io/steady-physio/">
-<meta property="og:title" content="Steady Physiotherapy (sample)">
-<meta property="og:description" content="Tap where it hurts and see what a first visit covers. Sample site.">
-<meta name="theme-color" content="#1B3A5B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Steady Physiotherapy, Hyderabad">
+<meta property="og:description" content="Tap where it hurts. See what we check, how we treat it and what to bring.">
+<meta property="og:image" content="https://jay87-jpg.github.io/steady-physio/img/hero.webp">
+<meta name="theme-color" content="#142033">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Physiotherapy","name":"Steady Physiotherapy (sample)","description":"Sample site for a physiotherapy clinic. Replace with real details before launch."}</script>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Physiotherapy","name":"Steady Physiotherapy","description":"Physiotherapy clinic for neck, back, shoulder, knee, ankle and sports injuries.","telephone":"+91-8688670527","url":"https://jay87-jpg.github.io/steady-physio/","image":"https://jay87-jpg.github.io/steady-physio/img/hero.webp","employee":{"@type":"Person","name":"Pooja Menon","jobTitle":"Physiotherapist"},"address":{"@type":"PostalAddress","addressLocality":"Himayatnagar, Hyderabad","addressRegion":"Telangana","addressCountry":"IN"}}</script>
 <style>
-:root{--ink:#1B3A5B;--blue:#DCE8F2;--blue2:#B7CFE3;--paper:#FFFFFF;--coral:#E86A5B;--grey:#4D5B69}
+:root{--paper:#F3F5F7;--ink:#142033;--tape:#2B59FF;--pink:#E0457B;--mute:#56627A;--line:#DCE1E8;--skin:#D9DEE6}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 20px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
-button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
-.skip{position:absolute;left:12px;top:-80px;background:var(--ink);color:#fff;padding:10px 16px;z-index:9}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--ink);color:#fff;padding:10px 16px;z-index:40;border-radius:8px}
 .skip:focus{top:12px}
-.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
-.logo{font-weight:700;font-size:22px}
-.logo small{display:block;font-weight:400;font-size:15px;color:var(--grey)}
-.book{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
-.note{background:var(--blue);font-size:16px;padding:10px 16px;text-align:center}
-.finder{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;padding:40px 0 70px;align-items:start}
-h1{font-size:clamp(40px,6vw,68px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
-.intro{font-size:22px;color:var(--grey);margin:14px 0 26px;max-width:32ch}
-.body{position:relative;width:min(340px,100%);margin:0 auto}
-.body svg{width:100%;height:auto}
-.body svg .skin{fill:var(--blue);stroke:var(--ink);stroke-width:3}
-.spot{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:3px solid var(--ink);background:rgba(255,255,255,.85);cursor:pointer;display:grid;place-items:center;padding:0}
-.spot::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--ink)}
-.spot[aria-pressed=true]{border-color:var(--coral);background:#fff}
-.spot[aria-pressed=true]::after{background:var(--coral);box-shadow:0 0 0 0 rgba(232,106,91,.6);animation:ping 1.4s ease-out infinite}
-@keyframes ping{to{box-shadow:0 0 0 18px rgba(232,106,91,0)}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chips button{min-height:46px;padding:0 16px;border-radius:23px;border:2px solid var(--blue2);background:#fff;cursor:pointer;font-size:17px}
-.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.panel{background:var(--blue);border-radius:28px;padding:clamp(22px,3vw,36px);min-height:420px}
-.panel h2{font-size:36px;line-height:1.1;margin:0 0 6px}
-.panel .area{color:#A8382B;font-weight:700;font-size:17px;margin:0 0 4px}
-.panel h3{font-size:20px;margin:22px 0 6px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-weight:900;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(36px,5.2vw,66px);margin:0 0 16px;max-width:15ch}
+.lede{font-size:clamp(19px,2vw,22px);color:var(--mute);max-width:46ch;margin:0}
+section{padding:clamp(72px,10vw,128px) 0}
+/* tape: a strip of kinesiology tape, the clinic's mark */
+.tape{display:inline-block;height:22px;border-radius:4px;background:var(--tape);transform:rotate(-4deg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.tape.p{background:var(--pink);transform:rotate(3deg)}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(20px,3vw,40px)}
+.logo{text-decoration:none;font-weight:900;font-size:26px;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.logo .tape{width:30px;height:12px}
+.top nav{display:flex;gap:6px;align-items:center}
+.top nav a{text-decoration:none;font-weight:500;font-size:17px;padding:10px 12px;border-radius:8px}
+.top nav a:hover{background:var(--line)}
+.top nav a.b{background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700}
+@media (max-width:760px){.top nav a:not(.b){display:none}}
+
+.hero{padding:clamp(10px,2vw,30px) 0 clamp(60px,8vw,100px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(52px,8.6vw,124px);margin:0 0 24px;letter-spacing:-.05em;max-width:9ch}
+.hero p{font-size:clamp(19px,2vw,23px);color:var(--mute);max-width:36ch;margin:0 0 30px}
+.hph{position:relative}
+.hph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px}
+.hph .tape{position:absolute;width:46%;left:-6%;bottom:12%}
+.hph .tape.p{left:auto;right:-5%;top:10%;bottom:auto;width:36%}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{min-height:60px;padding:0 26px;border-radius:99px;border:0;font-weight:700;font-size:19px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.i{background:var(--ink);color:#fff}
+.btn.t{background:var(--tape);color:#fff}
+.btn.o{border:2px solid var(--ink);background:transparent}
+@media (max-width:820px){.hgrid{grid-template-columns:1fr}.hph img{aspect-ratio:4/3.4}.hph .tape{display:none}}
+
+/* finder */
+.finder{background:#fff;border-block:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:40px}
+.body{position:relative;width:min(300px,78%);margin:0 auto}
+.body svg{width:100%;height:auto;display:block}
+.body .skin{fill:var(--skin)}
+.spot{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0}
+.spot::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--tape);box-shadow:0 0 0 6px rgba(43,89,255,.18);transition:transform .2s,background-color .2s}
+.spot:hover::before{transform:scale(1.15)}
+.spot[aria-pressed=true]::before{background:var(--pink);box-shadow:0 0 0 8px rgba(224,69,123,.22);transform:scale(1.25)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;justify-content:center}
+.chips button{min-height:48px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:500;font-size:17px;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.panel{background:var(--paper);border-radius:28px;padding:clamp(22px,3vw,36px);position:sticky;top:20px}
+.panel.swap{animation:swap .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes swap{from{opacity:.3;transform:translateY(10px)}}
+.panel .area{font-weight:700;color:#B3245A;margin:0 0 6px;font-size:17px}
+.panel h3{font-size:clamp(32px,3.6vw,46px);margin:0 0 10px}
+.panel .pimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin:18px 0 6px}
+.panel .pimg[hidden]{display:none}
+.panel h4{font-size:19px;margin:22px 0 6px}
 .panel ul{margin:0;padding-left:22px}
 .panel li{margin:4px 0}
-.panel .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;border-radius:27px;font-weight:700;text-decoration:none;font-size:18px}
-.btn-ink{background:var(--ink);color:#fff}
-.btn-line{border:2px solid var(--ink);color:var(--ink);background:#fff}
-.panel.swap{animation:swap .3s ease}
-@keyframes swap{from{opacity:.2;transform:translateY(8px)}}
-.warn{font-size:16px;color:var(--grey);margin-top:18px;border-left:4px solid var(--coral);padding-left:12px}
-.visit{background:var(--ink);color:#fff;padding:70px 0}
-.visit h2{font-size:clamp(32px,4.5vw,50px);margin:0 0 34px;line-height:1.1}
-.visit ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;counter-reset:v}
-.visit li{counter-increment:v}
-.visit li::before{content:counter(v);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);font-weight:700;font-size:24px;margin-bottom:14px}
-.visit b{display:block;font-size:24px;margin-bottom:6px}
-.visit p{color:#D6E1EC;margin:0}
-.contact{padding:70px 0 90px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
-.contact h2{font-size:clamp(32px,4.5vw,50px);margin:0 0 14px;line-height:1.1}
-.tel{font-size:clamp(28px,6vw,44px);font-weight:700;color:var(--ink);text-decoration:none;display:inline-block;margin:6px 0}
-.facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
-.facts dt{color:var(--grey)}
-.facts dd{margin:0;font-weight:700}
-form{display:grid;gap:14px;background:var(--blue);border-radius:28px;padding:28px}
-form label{font-weight:700;font-size:17px;display:grid;gap:6px}
-form input,form select{min-height:54px;border:2px solid var(--blue2);border-radius:14px;padding:0 14px;font:inherit;background:#fff;color:var(--ink)}
-form button{min-height:56px;border:0;border-radius:28px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
-.fmsg{font-size:17px;font-weight:700;margin:0}
-.fmsg:empty{display:none}
-footer{border-top:1px solid var(--blue2);padding:26px 0 40px;font-size:16px;color:var(--grey)}
-@media (max-width:900px){.finder{grid-template-columns:1fr;gap:30px}.visit ol{grid-template-columns:1fr;gap:26px}.contact{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-.pphoto{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:18px;margin:14px 0 4px}
-.pphoto[hidden]{display:none}
-.clinic{padding:70px 0 10px}
+.panel .btns{margin-top:26px}
+.warn{margin:20px 0 0;padding:14px 16px;border-radius:14px;background:#FFE9EF;color:#7A1534;font-weight:500;font-size:17px}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr}.panel{position:static}}
+
+/* first visit */
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);counter-reset:s}
+.steps li{counter-increment:s;border-top:4px solid var(--ink);padding-top:20px}
+.steps li::before{content:counter(s);font-weight:900;font-size:56px;line-height:1;color:var(--tape);display:block;margin-bottom:10px;letter-spacing:-.04em}
+.steps b{font-size:26px;display:block;margin-bottom:6px;letter-spacing:-.02em}
+.steps p{margin:0;color:var(--mute)}
+@media (max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* what we treat */
+.treat{background:var(--ink);color:#fff}
+.treat .lede{color:#B8C2D6}
+.tgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:40px}
+.tlist{list-style:none;margin:0;padding:0}
+.tlist li{padding:20px 0;border-top:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:18px}
+.tlist li:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.tlist b{font-size:22px;letter-spacing:-.01em}
+.tlist span{color:#B8C2D6}
+.tgrid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px}
+@media (max-width:820px){.tgrid{grid-template-columns:1fr}.tlist li{grid-template-columns:1fr;gap:4px}.tgrid img{aspect-ratio:4/3}}
+
+/* exercises */
+.ex .egrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ex img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.ex ul{margin:26px 0 0;padding:0;list-style:none}
+.ex li{display:flex;gap:16px;align-items:center;padding:12px 0;font-size:20px}
+.ex li .tape{width:34px;height:12px;flex:none}
+@media (max-width:820px){.ex .egrid{grid-template-columns:1fr}.ex img{max-width:360px;margin:0 auto}}
+
 .clinic[hidden]{display:none}
-.clinic h2{font-size:clamp(32px,4.5vw,50px);margin:0 0 24px;line-height:1.1}
-.clinic ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px}
+.clinic ul{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:20px}
 .clinic figure{margin:0}
-.clinic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;background:var(--blue)}
-.clinic figcaption{margin-top:8px;font-size:18px;color:var(--grey)}
+.clinic img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;background:var(--line)}
+.clinic figcaption{margin-top:8px;color:var(--mute);font-size:17px}
+
+/* physio */
+.who{background:#fff;border-block:1px solid var(--line)}
+.wgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.wgrid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:28px}
+.who blockquote{margin:0 0 24px;font-weight:700;font-size:clamp(26px,3.2vw,40px);line-height:1.3;letter-spacing:-.025em}
+.who .name{font-weight:700;font-size:21px}
+.who .role{color:var(--mute)}
+@media (max-width:820px){.wgrid{grid-template-columns:1fr}.wgrid img{aspect-ratio:4/3}}
+
+.faq .wrap{max-width:860px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;font-size:21px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:26px;height:10px;border-radius:3px;background:var(--tape);transform:rotate(-6deg);transition:transform .25s,background-color .25s;flex:none}
+.faq details[open] summary::after{transform:rotate(6deg);background:var(--pink)}
+.faq details p{margin:0 0 22px;color:var(--mute);max-width:62ch}
+
+/* booking */
+.book{background:var(--tape);color:#fff}
+.bgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.book .lede{color:#DCE4FF}
+.book .tel{display:inline-block;font-weight:900;font-size:clamp(34px,5vw,64px);letter-spacing:-.04em;text-decoration:none;margin:12px 0 22px;line-height:1}
+.book dl{margin:0;display:grid;gap:0}
+.book dl div{padding:14px 0;border-top:1px solid rgba(255,255,255,.25)}
+.book dt{font-weight:700}
+.book dd{margin:0;color:#DCE4FF}
+form{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+form h3{font-size:30px;margin:0}
+form label{display:grid;gap:6px;font-weight:700;font-size:17px}
+form input,form select{min-height:56px;border-radius:14px;border:2px solid #C8CFDA;padding:10px 14px;font-weight:400;font-size:19px;background:#fff;width:100%}
+form button{min-height:60px;border-radius:99px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:19px;cursor:pointer}
+.fmsg{margin:0;font-weight:500}
+.fmsg:empty{display:none}
+@media (max-width:900px){.bgrid{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#B8C2D6;padding:32px 0 calc(32px + env(safe-area-inset-bottom));font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#finder">Skip to the body map</a>
-<p class="note">Sample site for a made-up clinic. Names and numbers are placeholders. This page is not medical advice.</p>
-<div class="wrap top"><div class="logo">Steady<small>Physiotherapy clinic</small></div><a class="book" href="#contact">Book a visit</a></div>
-<main id="main">
-<section class="wrap finder" id="finder" aria-labelledby="h1">
-  <div>
-    <h1 id="h1">Where does it hurt?</h1>
-    <p class="intro">Tap the spot on the body. You'll see what we look at in a first assessment.</p>
-    <div class="body">
-      <svg viewBox="0 0 200 440" aria-hidden="true">
-        <circle class="skin" cx="100" cy="40" r="28"/>
-        <rect class="skin" x="88" y="66" width="24" height="18" rx="6"/>
-        <path class="skin" d="M56 88 h88 q16 0 18 18 l6 110 q1 12 -10 12 h-8 l-6 -96 v110 h-88 v-110 l-6 96 h-8 q-11 0 -10 -12 l6 -110 q2 -18 18 -18z"/>
-        <path class="skin" d="M62 230 h76 l-4 196 h-28 l-6 -150 l-6 150 h-28z"/>
-      </svg>
-      <button class="spot" style="left:50%;top:16.5%" data-area="neck" aria-label="Neck"></button>
-      <button class="spot" style="left:27%;top:22%" data-area="shoulder" aria-label="Shoulder"></button>
-      <button class="spot" style="left:50%;top:34%" data-area="upper" aria-label="Upper back"></button>
-      <button class="spot" style="left:50%;top:47%" data-area="lower" aria-label="Lower back"></button>
-      <button class="spot" style="left:82%;top:43%" data-area="wrist" aria-label="Elbow and wrist"></button>
-      <button class="spot" style="left:36%;top:55%" data-area="hip" aria-label="Hip"></button>
-      <button class="spot" style="left:62%;top:74%" data-area="knee" aria-label="Knee"></button>
-      <button class="spot" style="left:39%;top:93%" data-area="ankle" aria-label="Ankle and foot"></button>
+<header class="top">
+  <a class="logo" href="#"><span class="tape" aria-hidden="true"></span>Steady</a>
+  <nav aria-label="Main"><a href="#finder">Where it hurts</a><a href="#treat">What we treat</a><a href="#faq">Questions</a><a class="b" href="#book">Book a visit</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hgrid">
+      <div>
+        <h1>Move again without the ache</h1>
+        <p>Physiotherapy in Himayatnagar, Hyderabad, for back and neck pain, joint problems, sports injuries and recovery after surgery.</p>
+        <div class="btns"><a class="btn t" href="#finder">Show me where it hurts</a><a class="btn o" href="tel:+918688670527">Call 86886 70527</a></div>
+      </div>
+      <div class="hph"><img src="img/hero.webp" srcset="img/hero-s.webp 560w, img/hero.webp 1024w" sizes="(max-width:820px) 100vw, 44vw" alt="A patient stepping through an agility ladder in a physiotherapy gym" fetchpriority="high"><span class="tape" aria-hidden="true"></span><span class="tape p" aria-hidden="true"></span></div>
     </div>
-    <div class="chips" role="group" aria-label="Or pick from a list">
-      <button data-area="neck">Neck</button><button data-area="shoulder">Shoulder</button><button data-area="upper">Upper back</button><button data-area="lower">Lower back</button><button data-area="wrist">Elbow and wrist</button><button data-area="hip">Hip</button><button data-area="knee">Knee</button><button data-area="ankle">Ankle and foot</button>
-    </div>
-  </div>
-  <div class="panel" id="panel" aria-live="polite">
-    <p class="area" id="p-area">Nothing picked yet</p>
-    <h2 id="p-title">Pick a spot on the body</h2>
-    <p id="p-intro">Each area shows what we check, what treatment can include and what to bring to your first visit.</p>
-    <div id="p-more" hidden>
-      <h3>What we check</h3><ul id="p-check"></ul>
-      <h3>Treatment can include</h3><ul id="p-treat"></ul>
-      <h3>Bring with you</h3><ul id="p-bring"></ul>
-    </div>
-    <div class="acts">
-      <a class="btn btn-ink" href="tel:+910000000000">Call to book</a>
-      <a class="btn btn-line" id="p-wa" href="https://wa.me/910000000000" target="_blank" rel="noopener">WhatsApp the clinic</a>
-    </div>
-    <p class="warn">Sudden, severe pain, numbness or pain after a fall: see a doctor first.</p>
-  </div>
-</section>
+  </section>
 
-<section class="visit" aria-labelledby="h-v">
-  <div class="wrap">
-    <h2 id="h-v">Your first visit has three parts</h2>
-    <ol>
-      <li><b>Talk</b><p>Where it hurts, when it started and what makes it better or worse.</p></li>
-      <li><b>Test</b><p>We watch how you move and test strength and range in the painful area.</p></li>
-      <li><b>Plan</b><p>You leave with a plan and a few exercises, written down.</p></li>
-    </ol>
-  </div>
-</section>
+  <section class="finder" id="finder" aria-labelledby="f-h">
+    <div class="wrap">
+      <h2 id="f-h">Where does it hurt?</h2>
+      <p class="lede">Tap the spot on the body. You'll see what a first assessment looks at and how it is often treated.</p>
+      <div class="fgrid">
+        <div>
+          <div class="body">
+            <svg viewBox="0 0 200 440" aria-hidden="true">
+              <circle class="skin" cx="100" cy="40" r="28"/>
+              <rect class="skin" x="88" y="66" width="24" height="18" rx="6"/>
+              <path class="skin" d="M56 88 h88 q16 0 18 18 l6 110 q1 12 -10 12 h-8 l-6 -96 v110 h-88 v-110 l-6 96 h-8 q-11 0 -10 -12 l6 -110 q2 -18 18 -18z"/>
+              <path class="skin" d="M62 230 h76 l-4 196 h-28 l-6 -150 l-6 150 h-28z"/>
+            </svg>
+            <button class="spot" style="left:50%;top:16.5%" data-area="neck" aria-label="Neck"></button>
+            <button class="spot" style="left:27%;top:22%" data-area="shoulder" aria-label="Shoulder"></button>
+            <button class="spot" style="left:50%;top:34%" data-area="upper" aria-label="Upper back"></button>
+            <button class="spot" style="left:50%;top:47%" data-area="lower" aria-label="Lower back"></button>
+            <button class="spot" style="left:82%;top:43%" data-area="wrist" aria-label="Elbow and wrist"></button>
+            <button class="spot" style="left:36%;top:55%" data-area="hip" aria-label="Hip"></button>
+            <button class="spot" style="left:62%;top:74%" data-area="knee" aria-label="Knee"></button>
+            <button class="spot" style="left:39%;top:93%" data-area="ankle" aria-label="Ankle and foot"></button>
+          </div>
+          <div class="chips" role="group" aria-label="Or pick from a list">
+            <button data-area="neck">Neck</button><button data-area="shoulder">Shoulder</button><button data-area="upper">Upper back</button><button data-area="lower">Lower back</button><button data-area="wrist">Elbow and wrist</button><button data-area="hip">Hip</button><button data-area="knee">Knee</button><button data-area="ankle">Ankle and foot</button>
+          </div>
+        </div>
+        <div class="panel" id="panel" aria-live="polite">
+          <p class="area" id="p-area">Nothing picked yet</p>
+          <h3 id="p-title">Pick a spot on the body</h3>
+          <p id="p-intro">Each area shows what we check, what treatment can include and what to bring to your first visit.</p>
+          <img class="pimg" id="p-img" alt="" hidden>
+          <div id="p-more" hidden>
+            <h4>What we check</h4><ul id="p-check"></ul>
+            <h4>Treatment can include</h4><ul id="p-treat"></ul>
+            <h4>Bring with you</h4><ul id="p-bring"></ul>
+          </div>
+          <div class="btns">
+            <a class="btn i" href="#book" id="p-book">Book an assessment</a>
+            <a class="btn o" id="p-wa" href="https://wa.me/918688670527" target="_blank" rel="noopener">WhatsApp us</a>
+          </div>
+          <p class="warn">Sudden, severe pain, numbness, or pain after a fall or accident: see a doctor first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="wrap clinic" id="clinic" aria-labelledby="h-cl" hidden>
-  <h2 id="h-cl">Inside the clinic</h2>
-  <ul id="clinic-list"></ul>
-</section>
-<section class="wrap contact" id="contact" aria-labelledby="h-c">
-  <div>
-    <h2 id="h-c">Book an assessment</h2>
-    <a class="tel" href="tel:+910000000000">+91 00000 00000</a>
-    <dl class="facts">
-      <dt>Physio</dt><dd>[Name], placeholder</dd>
-      <dt>Address</dt><dd>Add your address</dd>
-      <dt>Hours</dt><dd>Add your hours</dd>
-      <dt>Number</dt><dd>Sample placeholder</dd>
-    </dl>
-  </div>
-  <form id="cb" novalidate>
-    <label for="c-name">Your name<input id="c-name" name="name" autocomplete="name"></label>
-    <label for="c-area">Where it hurts<select id="c-area" name="area"><option value="">Choose one</option><option>Neck</option><option>Shoulder</option><option>Upper back</option><option>Lower back</option><option>Elbow and wrist</option><option>Hip</option><option>Knee</option><option>Ankle and foot</option></select></label>
-    <label for="c-when">Best day to come<input id="c-when" name="when" placeholder="Thursday after 5 pm"></label>
-    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    <button type="submit">Ask for a time on WhatsApp</button>
-    <p class="fmsg" id="fmsg" role="status"></p>
-  </form>
-</section>
+  <section aria-labelledby="v-h">
+    <div class="wrap">
+      <h2 id="v-h">Your first visit has three parts</h2>
+      <p class="lede">Plan for about an hour. Wear clothes you can move in.</p>
+      <ol class="steps">
+        <li><b>Talk</b><p>Where it hurts, when it started, and what makes it better or worse.</p></li>
+        <li><b>Test</b><p>We watch how you move and test strength and range in the painful area.</p></li>
+        <li><b>Plan</b><p>You leave with a written plan and a few exercises to start at home.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="treat" id="treat" aria-labelledby="t-h">
+    <div class="wrap">
+      <h2 id="t-h">What people come to us for</h2>
+      <p class="lede">If you are not sure physio is right for you, call and ask. We tell you honestly.</p>
+      <div class="tgrid">
+        <ul class="tlist">
+          <li><b>Back and neck pain</b><span>Stiffness, desk-work aches, pain that spreads to an arm or leg.</span></li>
+          <li><b>Sports injuries</b><span>Sprains, strains and getting back to your game safely.</span></li>
+          <li><b>After surgery</b><span>Knee, hip and shoulder rehab once your surgeon says it's time.</span></li>
+          <li><b>Joint pain</b><span>Knees, shoulders and hips that ache on stairs, lifting or at night.</span></li>
+          <li><b>Balance and walking</b><span>Steadier on your feet, especially for older adults.</span></li>
+        </ul>
+        <img src="img/shoulder-s.webp" srcset="img/shoulder-s.webp 560w, img/shoulder.webp 1024w" sizes="(max-width:820px) 100vw, 40vw" alt="A physiotherapist working on a patient's shoulder" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="ex" aria-labelledby="e-h">
+    <div class="wrap egrid">
+      <img src="img/balls-s.webp" srcset="img/balls-s.webp 560w, img/balls.webp 1024w" sizes="(max-width:820px) 360px, 40vw" alt="Exercise balls in blue, purple and orange on a rack" loading="lazy">
+      <div>
+        <h2 id="e-h">Most of the work happens between visits</h2>
+        <p class="lede">Hands-on treatment helps. The exercises you do at home are what keep it better.</p>
+        <ul>
+          <li><span class="tape" aria-hidden="true"></span>A short list of exercises, written down</li>
+          <li><span class="tape p" aria-hidden="true"></span>Checked and changed at each visit</li>
+          <li><span class="tape" aria-hidden="true"></span>Advice for work, sleep and sport</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="clinic" id="clinic" aria-labelledby="h-cl" hidden>
+    <div class="wrap"><h2 id="h-cl">Inside the clinic</h2><ul id="clinic-list"></ul></div>
+  </section>
+
+  <section class="who" aria-labelledby="w-h">
+    <div class="wrap wgrid">
+      <img src="img/ankle-s.webp" srcset="img/ankle-s.webp 560w, img/ankle.webp 1024w" sizes="(max-width:820px) 100vw, 34vw" alt="A physiotherapist examining a patient's foot and ankle" loading="lazy">
+      <div>
+        <h2 id="w-h" style="font-size:22px;font-weight:700;letter-spacing:0;color:var(--mute);max-width:none">Who you will see</h2>
+        <blockquote>"I'll explain what's going on and why each exercise matters, so you know what you're working towards."</blockquote>
+        <div class="name">Pooja Menon</div><div class="role">Physiotherapist, Steady</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="q-h">
+    <div class="wrap">
+      <h2 id="q-h">Questions before you book</h2>
+      <details><summary>Do I need a doctor's referral?</summary><p>No, you can book directly. If you have a referral or scan reports, bring them.</p></details>
+      <details><summary>How many sessions will I need?</summary><p>It depends on the problem. After your first assessment we tell you what to expect.</p></details>
+      <details><summary>What should I wear?</summary><p>Loose, comfortable clothes. Shorts for knee, hip or ankle problems; a vest or loose top for shoulder and neck.</p></details>
+      <details><summary>Can you see me after surgery?</summary><p>Yes, once your surgeon says you can start. Bring the discharge notes and any exercise sheet you were given.</p></details>
+      <details><summary>How do I pay?</summary><p>Pay at the clinic after each session. Ask us about the fees when you book.</p></details>
+    </div>
+  </section>
+
+  <section class="book" id="book" aria-labelledby="b-h">
+    <div class="wrap bgrid">
+      <div>
+        <h2 id="b-h">Book an assessment</h2>
+        <p class="lede">Send your details and we reply with a time.</p>
+        <a class="tel" href="tel:+918688670527">+91 86886 70527</a>
+        <dl>
+          <div><dt>Physiotherapist</dt><dd>Pooja Menon</dd></div>
+          <div><dt>Where</dt><dd>Himayatnagar, Hyderabad</dd></div>
+          <div><dt>Visits</dt><dd>By appointment, call or WhatsApp to book</dd></div>
+        </dl>
+      </div>
+      <form id="cb" novalidate>
+        <h3>Ask for a time</h3>
+        <label for="c-name">Your name<input id="c-name" name="name" autocomplete="name"></label>
+        <label for="c-area">Where it hurts<select id="c-area" name="area"><option value="">Choose one</option><option>Neck</option><option>Shoulder</option><option>Upper back</option><option>Lower back</option><option>Elbow and wrist</option><option>Hip</option><option>Knee</option><option>Ankle and foot</option></select></label>
+        <label for="c-when">Best day to come<input id="c-when" name="when" placeholder="Thursday after 5 pm"></label>
+        <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <button type="submit">Send on WhatsApp</button>
+        <p class="fmsg" id="fmsg" role="status"></p>
+      </form>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap">Steady Physiotherapy is a sample site for a made-up clinic. Nothing here is medical advice.</div></footer>
+<footer><div class="wrap"><span>Steady Physiotherapy, Himayatnagar, Hyderabad. This page is general information, not medical advice.</span><span>Photos: <a href="https://www.rawpixel.com/" rel="noopener">rawpixel</a>, public domain (CC0)</span></div></footer>
 <script>
 (() => {
   const A = {
-    neck:{t:'Neck',c:['How far you can turn and tilt your head','Posture when you sit and work','Whether pain spreads to the arm'],r:['Gentle joint mobilisation','Soft tissue work','Posture and stretching exercises'],b:['Any scan reports','A list of your medicines']},
-    shoulder:{t:'Shoulder',c:['How high you can lift your arm','Strength in each direction','Pain at night or when lying on it'],r:['Shoulder mobility work','Strengthening with bands','Advice on sleeping and lifting'],b:['Scan or X-ray reports','A loose top or vest']},
-    upper:{t:'Upper back',c:['Stiffness between the shoulder blades','Breathing and posture','How long you sit each day'],r:['Joint mobilisation','Stretching and posture work','Desk set-up advice'],b:['Notes from your doctor, if any','Comfortable clothes']},
-    lower:{t:'Lower back',c:['Bending, twisting and standing up','Whether pain goes down the leg','What movements ease it'],r:['Hands-on treatment','Core and hip exercises','Advice for lifting and sitting'],b:['Scan reports','A list of your medicines']},
-    wrist:{t:'Elbow and wrist',c:['Grip strength','Pain when typing, lifting or twisting','Swelling or clicking'],r:['Soft tissue work','Grip and forearm exercises','Taping or support advice'],b:['Any reports','Details of your work or sport']},
-    hip:{t:'Hip',c:['Walking and climbing stairs','Range of movement','Pain when lying on your side'],r:['Mobility work','Strengthening for hip and glutes','Walking advice'],b:['X-ray or scan reports','Shorts or loose trousers']},
-    knee:{t:'Knee',c:['Squatting, stairs and kneeling','Swelling and stability','How the knee tracks when you bend it'],r:['Strengthening around the knee','Balance work','Return to walking or sport'],b:['Surgeon notes, if after surgery','Shorts']},
-    ankle:{t:'Ankle and foot',c:['Balance on one leg','Swelling after a sprain','Walking and footwear'],r:['Balance and strength exercises','Mobility work','Advice on shoes and activity'],b:['The shoes you wear most','Shorts or loose trousers']}
+    neck:{t:'Neck',img:'neck',alt:'A physiotherapist working on the back of a patient\'s neck and shoulder',c:['How far you can turn and tilt your head','Posture when you sit and work','Whether pain spreads to the arm'],r:['Gentle joint mobilisation','Soft tissue work','Posture and stretching exercises'],b:['Any scan reports','A list of your medicines']},
+    shoulder:{t:'Shoulder',img:'shoulder',alt:'A physiotherapist working on a patient\'s shoulder',c:['How high you can lift your arm','Strength in each direction','Pain at night or when lying on it'],r:['Shoulder mobility work','Strengthening with bands','Advice on sleeping and lifting'],b:['Scan or X-ray reports','A loose top or vest']},
+    upper:{t:'Upper back',img:'upper',alt:'Hands working on a patient\'s upper back',c:['Stiffness between the shoulder blades','Breathing and posture','How long you sit each day'],r:['Joint mobilisation','Stretching and posture work','Desk set-up advice'],b:['Notes from your doctor, if any','Comfortable clothes']},
+    lower:{t:'Lower back',img:'lower',alt:'A physiotherapist pressing on a patient\'s lower back',c:['Bending, twisting and standing up','Whether pain goes down the leg','What movements ease it'],r:['Hands-on treatment','Core and hip exercises','Advice for lifting and sitting'],b:['Scan reports','A list of your medicines']},
+    wrist:{t:'Elbow and wrist',img:'wrist',alt:'A physiotherapist holding and moving a patient\'s forearm',c:['Grip strength','Pain when typing, lifting or twisting','Swelling or clicking'],r:['Soft tissue work','Grip and forearm exercises','Taping or support advice'],b:['Any reports','Details of your work or sport']},
+    hip:{t:'Hip',img:'hip',alt:'A patient doing a guided stretch',c:['Walking and climbing stairs','Range of movement','Pain when lying on your side'],r:['Mobility work','Strengthening for hip and glutes','Walking advice'],b:['X-ray or scan reports','Shorts or loose trousers']},
+    knee:{t:'Knee',img:'hero',alt:'A patient stepping through an agility ladder in a physiotherapy gym',c:['Squatting, stairs and kneeling','Swelling and stability','How the knee tracks when you bend it'],r:['Strengthening around the knee','Balance work','Return to walking or sport'],b:['Surgeon notes, if after surgery','Shorts']},
+    ankle:{t:'Ankle and foot',img:'ankle',alt:'A physiotherapist examining a patient\'s foot and ankle',c:['Balance on one leg','Swelling after a sprain','Walking and footwear'],r:['Balance and strength exercises','Mobility work','Advice on shoes and activity'],b:['The shoes you wear most','Shorts or loose trousers']}
   };
-  const panel = document.getElementById('panel');
+  window.STEADY_AREAS = A;
+  const panel = document.getElementById('panel'), pimg = document.getElementById('p-img');
   const ctrls = [...document.querySelectorAll('[data-area]')];
   const fill = (id, arr) => { const u = document.getElementById(id); u.innerHTML = ''; arr.forEach(x => { const li = document.createElement('li'); li.textContent = x; u.appendChild(li); }); };
   const pick = k => {
@@ -191,14 +342,16 @@ footer{border-top:1px solid var(--blue2);padding:26px 0 40px;font-size:16px;colo
     ctrls.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.area === k)));
     document.getElementById('p-area').textContent = 'You picked: ' + a.t;
     document.getElementById('p-title').textContent = a.t + ' pain';
-    document.getElementById('p-intro').textContent = 'A first assessment is needed before any treatment. This is what it usually covers.';
+    document.getElementById('p-intro').textContent = 'A first assessment comes before any treatment. This is what it usually covers.';
+    pimg.src = a.photo || `img/${a.img}-s.webp`; pimg.alt = a.alt; pimg.hidden = false;
     fill('p-check', a.c); fill('p-treat', a.r); fill('p-bring', a.b);
     document.getElementById('p-more').hidden = false;
-    document.getElementById('p-wa').href = 'https://wa.me/910000000000?text=' + encodeURIComponent('Hello, I would like to book an assessment for ' + a.t.toLowerCase() + ' pain.');
+    document.getElementById('p-wa').href = 'https://wa.me/918688670527?text=' + encodeURIComponent('Hello Steady, I would like to book an assessment for ' + a.t.toLowerCase() + ' pain.');
     document.getElementById('c-area').value = a.t;
     panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
     if (matchMedia('(max-width: 900px)').matches) panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   };
+  window.STEADY_PICK = pick;
   ctrls.forEach(c => { c.setAttribute('aria-pressed', 'false'); c.addEventListener('click', () => pick(c.dataset.area)); });
   const f = document.getElementById('cb'), m = document.getElementById('fmsg');
   f.addEventListener('submit', e => {
@@ -206,20 +359,19 @@ footer{border-top:1px solid var(--blue2);padding:26px 0 40px;font-size:16px;colo
     if (!f.elements.name.value.trim()) { m.textContent = 'Add your name.'; f.elements.name.focus(); return; }
     const text = `Hello Steady, I would like to book an assessment.\nName: ${f.elements.name.value.trim()}\nArea: ${f.elements.area.value || 'Not sure'}\nBest day: ${f.elements.when.value.trim() || 'Any'}`;
     try { const all = JSON.parse(localStorage.getItem('steady-requests') || '[]'); all.push({ at: new Date().toISOString(), text }); localStorage.setItem('steady-requests', JSON.stringify(all)); } catch (_) {}
-    window.open('https://wa.me/910000000000?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    window.open('https://wa.me/918688670527?text=' + encodeURIComponent(text), '_blank', 'noopener');
     m.textContent = 'WhatsApp opened with your request. Press send there to finish.';
   });
 })();
 </script>
 <script>
-// Photos added by the business in photos.html. Nothing shows until they add some.
+// Photos added by the clinic in photos.html. Treatment photos replace the stock ones.
 (() => {
-  const mk = (src, alt, cls) => { const i = new Image(); i.src = src; i.alt = alt || ''; if (cls) i.className = cls; i.loading = 'lazy'; i.decoding = 'async'; return i; };
+  const mk = (src, alt) => { const i = new Image(); i.src = src; i.alt = alt || ''; i.loading = 'lazy'; i.decoding = 'async'; return i; };
   fetch('media.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(m => { if (!m) return; const store = Array.isArray(m.store) ? m.store : [], prod = m.products || {};
-const intro = document.getElementById('p-intro'), ph = new Image(); ph.className = 'pphoto'; ph.hidden = true; ph.alt = ''; intro.after(ph);
-    const setPhoto = k => { const p = prod[k]; ph.hidden = !p; if (p) { ph.src = p.photo; ph.alt = 'Treatment for ' + (document.querySelector(`.chips [data-area="${k}"]`) || {}).textContent; } };
-    document.addEventListener('click', e => { const c = e.target.closest('[data-area]'); if (c) setPhoto(c.dataset.area); });
-    const on = document.querySelector('.chips [aria-pressed="true"]'); if (on) setPhoto(on.dataset.area);
+    const A = window.STEADY_AREAS || {};
+    Object.entries(prod).forEach(([k, p]) => { if (A[k] && p && p.photo) { A[k].photo = p.photo; A[k].alt = 'Treatment for ' + A[k].t.toLowerCase(); } });
+    const on = document.querySelector('.chips [aria-pressed="true"]'); if (on && window.STEADY_PICK) window.STEADY_PICK(on.dataset.area);
     if (!store.length) return;
     const ul = document.getElementById('clinic-list');
     store.forEach(s => { const li = document.createElement('li'), fig = document.createElement('figure'); fig.appendChild(mk(s.photo, s.caption || 'Steady clinic')); if (s.caption) { const c = document.createElement('figcaption'); c.textContent = s.caption; fig.appendChild(c); } li.appendChild(fig); ul.appendChild(li); });
