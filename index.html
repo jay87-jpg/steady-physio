@@ -11,6 +11,7 @@
 <meta property="og:description" content="Tap where it hurts. See what we check, how we treat it and what to bring.">
 <meta property="og:image" content="https://jay87-jpg.github.io/steady-physio/img/hero.webp">
 <meta name="theme-color" content="#142033">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -18,6 +19,7 @@
 <style>
 :root{--paper:#F3F5F7;--ink:#142033;--tape:#2B59FF;--pink:#E0457B;--mute:#56627A;--line:#DCE1E8;--skin:#D9DEE6}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
 img{display:block;max-width:100%}
@@ -155,6 +157,29 @@ form input,form select{min-height:56px;border-radius:14px;border:2px solid #C8CF
 form button{min-height:60px;border-radius:99px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:19px;cursor:pointer}
 .fmsg{margin:0;font-weight:500}
 .fmsg:empty{display:none}
+
+/* where to be seen + qualifications + reviews */
+.place{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.place input{position:absolute;opacity:0;pointer-events:none}
+.place span{position:relative}
+.place label{display:grid;place-items:center;min-height:56px;border-radius:14px;border:2px solid #C8CFDA;cursor:pointer;font-weight:700;text-align:center;padding:4px 8px}
+.place input:checked+label{background:var(--ink);border-color:var(--ink);color:#fff}
+.place input:focus-visible+label{outline:3px solid var(--pink);outline-offset:2px}
+form label[hidden]{display:none}
+.fine{margin:0;font-size:15px;color:var(--mute)}
+.creds{margin:26px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.creds li{font-size:16px;font-weight:600;padding:8px 14px;border-radius:8px;background:var(--paper);border-left:5px solid var(--tape)}
+.reviews{background:var(--paper)}
+.rv{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px}
+.rv li{background:#fff;border-radius:22px;padding:24px;position:relative;overflow:hidden}
+.rv li::before{content:"";position:absolute;top:14px;right:-10px;width:70px;height:16px;border-radius:4px;background:var(--pink);opacity:.85;transform:rotate(18deg)}
+.rv p{margin:0 0 12px;font-size:19px;padding-right:30px}
+.rv b{font-size:16px}
+.rv span{color:var(--mute);font-size:15px}
+.book dd a{color:#fff}
+footer details{flex-basis:100%}
+footer summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:#fff}
+footer details p{max-width:62ch;margin:4px 0 0}
 @media (max-width:900px){.bgrid{grid-template-columns:1fr}}
 footer{background:var(--ink);color:#B8C2D6;padding:32px 0 calc(32px + env(safe-area-inset-bottom));font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
@@ -281,7 +306,16 @@ footer a{color:#fff}
         <h2 id="w-h" style="font-size:22px;font-weight:700;letter-spacing:0;color:var(--mute);max-width:none">Who you will see</h2>
         <blockquote>"I'll explain what's going on and why each exercise matters, so you know what you're working towards."</blockquote>
         <div class="name">Pooja Menon</div><div class="role">Physiotherapist, Steady</div>
+        <ul class="creds" id="creds" hidden aria-label="Qualifications and registration"></ul>
       </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews" aria-labelledby="rv-h" hidden>
+    <div class="wrap">
+      <h2 id="rv-h">From people we've treated</h2>
+      <p class="lede" id="rv-src" hidden><a href="#" target="_blank" rel="noopener">Read all reviews on Google</a></p>
+      <ul class="rv" id="rv-list"></ul>
     </div>
   </section>
 
@@ -293,6 +327,8 @@ footer a{color:#fff}
       <details><summary>What should I wear?</summary><p>Loose, comfortable clothes. Shorts for knee, hip or ankle problems; a vest or loose top for shoulder and neck.</p></details>
       <details><summary>Can you see me after surgery?</summary><p>Yes, once your surgeon says you can start. Bring the discharge notes and any exercise sheet you were given.</p></details>
       <details><summary>How do I pay?</summary><p>Pay at the clinic after each session. Ask us about the fees when you book.</p></details>
+      <details id="ins" hidden><summary>Can I claim it on insurance?</summary><p></p></details>
+      <details><summary>Can you come to my home?</summary><p>Ask for a home visit in the form below and tell us your area. We reply to say if we can come and when.</p></details>
     </div>
   </section>
 
@@ -304,15 +340,23 @@ footer a{color:#fff}
         <a class="tel" href="tel:+918688670527">+91 86886 70527</a>
         <dl>
           <div><dt>Physiotherapist</dt><dd>Pooja Menon</dd></div>
-          <div><dt>Where</dt><dd>Himayatnagar, Hyderabad</dd></div>
+          <div><dt>Where</dt><dd>Himayatnagar, Hyderabad. <a id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Himayatnagar%2C%20Hyderabad" target="_blank" rel="noopener">Open in Google Maps</a></dd></div>
           <div><dt>Visits</dt><dd>By appointment, call or WhatsApp to book</dd></div>
+          <div id="hours" hidden><dt>Clinic hours</dt><dd></dd></div>
         </dl>
       </div>
       <form id="cb" novalidate>
         <h3>Ask for a time</h3>
         <label for="c-name">Your name<input id="c-name" name="name" autocomplete="name"></label>
         <label for="c-area">Where it hurts<select id="c-area" name="area"><option value="">Choose one</option><option>Neck</option><option>Shoulder</option><option>Upper back</option><option>Lower back</option><option>Elbow and wrist</option><option>Hip</option><option>Knee</option><option>Ankle and foot</option></select></label>
+        <span style="font-weight:700;font-size:17px" id="c-pl">Where</span>
+        <div class="place" role="radiogroup" aria-labelledby="c-pl">
+          <span><input type="radio" name="place" id="c-p1" value="At the clinic" checked><label for="c-p1">At the clinic</label></span>
+          <span><input type="radio" name="place" id="c-p2" value="Home visit"><label for="c-p2">Home visit</label></span>
+        </div>
+        <label for="c-addr" id="c-addr-l" hidden>Your area and landmark<input id="c-addr" name="addr" autocomplete="street-address" placeholder="Narayanguda, near the bus stop"></label>
         <label for="c-when">Best day to come<input id="c-when" name="when" placeholder="Thursday after 5 pm"></label>
+        <p class="fine">Don't write medical details here. You can tell the physio at your visit.</p>
         <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <button type="submit">Send on WhatsApp</button>
         <p class="fmsg" id="fmsg" role="status"></p>
@@ -320,7 +364,8 @@ footer a{color:#fff}
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span>Steady Physiotherapy, Himayatnagar, Hyderabad. This page is general information, not medical advice.</span><span>Photos: <a href="https://www.rawpixel.com/" rel="noopener">rawpixel</a>, public domain (CC0)</span></div></footer>
+<footer><div class="wrap"><span>Steady Physiotherapy, Himayatnagar, Hyderabad. This page is general information, not medical advice.</span><span id="ig" hidden><a href="#" rel="noopener">Instagram</a></span><span id="gst" hidden></span><span>Photos: <a href="https://www.rawpixel.com/" rel="noopener">rawpixel</a>, public domain (CC0)</span>
+<details><summary>Privacy</summary><p>No ads, no tracking, no cookies. Your request stays on your phone until you press send in WhatsApp. We use your name and number only to book your visit, and we keep what you tell us at the clinic private.</p></details></div></footer>
 <script>
 (() => {
   const A = {
@@ -357,7 +402,9 @@ footer a{color:#fff}
   f.addEventListener('submit', e => {
     e.preventDefault(); if (f.elements.website.value) return;
     if (!f.elements.name.value.trim()) { m.textContent = 'Add your name.'; f.elements.name.focus(); return; }
-    const text = `Hello Steady, I would like to book an assessment.\nName: ${f.elements.name.value.trim()}\nArea: ${f.elements.area.value || 'Not sure'}\nBest day: ${f.elements.when.value.trim() || 'Any'}`;
+    const home = (f.querySelector('[name="place"]:checked') || {}).value === 'Home visit';
+    if (home && !f.elements.addr.value.trim()) { m.textContent = 'Add your area for the home visit.'; f.elements.addr.focus(); return; }
+    const text = `Hello Steady, I would like to book an assessment.\nName: ${f.elements.name.value.trim()}\nArea: ${f.elements.area.value || 'Not sure'}\nWhere: ${home ? 'Home visit, ' + f.elements.addr.value.trim() : 'At the clinic'}\nBest day: ${f.elements.when.value.trim() || 'Any'}`;
     try { const all = JSON.parse(localStorage.getItem('steady-requests') || '[]'); all.push({ at: new Date().toISOString(), text }); localStorage.setItem('steady-requests', JSON.stringify(all)); } catch (_) {}
     window.open('https://wa.me/918688670527?text=' + encodeURIComponent(text), '_blank', 'noopener');
     m.textContent = 'WhatsApp opened with your request. Press send there to finish.';
@@ -376,6 +423,33 @@ footer a{color:#fff}
     const ul = document.getElementById('clinic-list');
     store.forEach(s => { const li = document.createElement('li'), fig = document.createElement('figure'); fig.appendChild(mk(s.photo, s.caption || 'Steady clinic')); if (s.caption) { const c = document.createElement('figcaption'); c.textContent = s.caption; fig.appendChild(c); } li.appendChild(fig); ul.appendChild(li); });
     document.getElementById('clinic').hidden = false;
+  }).catch(() => {});
+})();
+</script>
+<script>
+(() => {
+  // Home visits need an address; clinic visits don't.
+  const f = document.getElementById('cb'), l = document.getElementById('c-addr-l');
+  f.querySelectorAll('[name="place"]').forEach(r => r.addEventListener('change', () => { l.hidden = r.value !== 'Home visit' || !r.checked; if (!l.hidden) f.elements.addr.focus(); }));
+})();
+(() => {
+  // Business details from owner.json. Each part stays hidden until it is filled in.
+  fetch('owner.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(o => {
+    if (!o) return;
+    const $ = id => document.getElementById(id);
+    if (o.instagram) { $('ig').querySelector('a').href = o.instagram; $('ig').hidden = false; }
+    if (o.gstin) { $('gst').textContent = 'GSTIN ' + o.gstin; $('gst').hidden = false; }
+    if (o.hours) { $('hours').querySelector('dd').textContent = o.hours; $('hours').hidden = false; }
+    if (o.googleMaps) $('map').href = o.googleMaps;
+    if (o.insurance) { $('ins').querySelector('p').textContent = o.insurance; $('ins').hidden = false; }
+    const cr = [...(o.qualifications || []), o.registration].filter(Boolean);
+    cr.forEach(t => { const li = document.createElement('li'); li.textContent = t; $('creds').appendChild(li); });
+    if (cr.length) $('creds').hidden = false;
+    const rv = (o.reviews || []).filter(r => r && r.text);
+    rv.forEach(r => { const li = document.createElement('li'), p = document.createElement('p'), b = document.createElement('b'), sp = document.createElement('span');
+      p.textContent = '\u201C' + r.text + '\u201D'; b.textContent = r.name || 'Patient'; sp.textContent = r.source ? ', ' + r.source : ''; li.append(p, b, sp); $('rv-list').appendChild(li); });
+    if (o.googleReviews) { $('rv-src').querySelector('a').href = o.googleReviews; $('rv-src').hidden = false; }
+    if (rv.length || o.googleReviews) $('reviews').hidden = false;
   }).catch(() => {});
 })();
 </script>
