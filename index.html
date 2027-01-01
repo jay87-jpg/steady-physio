@@ -202,6 +202,23 @@ footer a{color:#fff}
 .panel.swap li{animation:settle .4s cubic-bezier(.23,1,.32,1) both}
 .panel.swap li:nth-child(2){animation-delay:.05s}.panel.swap li:nth-child(3){animation-delay:.1s}
 @keyframes settle{from{opacity:0;transform:translateX(-8px)}}
+
+/* hero motion: tape sticks on, the range-of-motion gauge swings, the photo floats */
+.hph .tape{transform-origin:left center;animation:stickA .7s cubic-bezier(.23,1,.32,1) .45s both}
+.hph .tape.p{transform-origin:right center;animation:stickB .7s cubic-bezier(.23,1,.32,1) .75s both}
+@keyframes stickA{from{transform:rotate(-4deg) scaleX(0)}}
+@keyframes stickB{from{transform:rotate(3deg) scaleX(0)}}
+.hph img{animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-10px)}}
+.hph .gauge{position:absolute;z-index:2;right:6%;bottom:-5%;width:clamp(96px,20%,132px);height:auto;filter:drop-shadow(0 10px 18px rgba(20,32,51,.25))}
+.gauge circle:first-child{fill:#fff}
+.gauge .arc{fill:none;stroke:var(--line);stroke-width:6;stroke-dasharray:2 6;stroke-linecap:round}
+.gauge .fixed,.gauge .swing{stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.gauge .swing{stroke:var(--pink);transform-box:view-box;transform-origin:50px 50px;animation:swing 3.2s cubic-bezier(.77,0,.175,1) infinite alternate}
+.gauge .hub{fill:var(--tape)}
+@keyframes swing{from{transform:rotate(-10deg)}to{transform:rotate(-150deg)}}
+
+.hero.rest,.hero.rest *,.hero.rest *::before,.hero.rest *::after{animation-play-state:paused!important}
 </style>
 <script>(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('anim')})();</script>
 </head>
@@ -219,7 +236,7 @@ footer a{color:#fff}
         <p>Physiotherapy in Himayatnagar, Hyderabad, for back and neck pain, joint problems, sports injuries and recovery after surgery.</p>
         <div class="btns"><a class="btn t" href="#finder">Show me where it hurts</a><a class="btn o" href="tel:+918688670527">Call 86886 70527</a></div>
       </div>
-      <div class="hph"><img src="img/hero.webp" srcset="img/hero-s.webp 560w, img/hero.webp 1024w" sizes="(max-width:820px) 100vw, 44vw" alt="A patient stepping through an agility ladder in a physiotherapy gym" fetchpriority="high"><span class="tape" aria-hidden="true"></span><span class="tape p" aria-hidden="true"></span></div>
+      <div class="hph"><svg class="gauge" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path class="arc" d="M14 50a36 36 0 0 1 72 0"/><path class="fixed" d="M50 50H14"/><path class="swing" d="M50 50H86"/><circle class="hub" cx="50" cy="50" r="7"/></svg><img src="img/hero.webp" srcset="img/hero-s.webp 560w, img/hero.webp 1024w" sizes="(max-width:820px) 100vw, 44vw" alt="A patient stepping through an agility ladder in a physiotherapy gym" fetchpriority="high"><span class="tape" aria-hidden="true"></span><span class="tape p" aria-hidden="true"></span></div>
     </div>
   </section>
 
@@ -475,5 +492,7 @@ footer a{color:#fff}
 (()=>{const b=document.querySelector('.body');document.querySelectorAll('[data-area]').forEach(c=>c.addEventListener('click',()=>b&&b.classList.add('picked')));
 const h=document.documentElement;if(!h.classList.contains('anim'))return;const seen=(els,o)=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),o||{threshold:.2});els.forEach(el=>io.observe(el))};seen([document.querySelector('.steps')]);})();
 </script>
+<script>
+(()=>{const h=document.querySelector('.hero');if(!h||!('IntersectionObserver' in window))return;new IntersectionObserver(([e])=>h.classList.toggle('rest',!e.isIntersecting)).observe(h)})();</script>
 </body>
 </html>
