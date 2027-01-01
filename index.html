@@ -219,8 +219,111 @@ footer a{color:#fff}
 @keyframes swing{from{transform:rotate(-10deg)}to{transform:rotate(-150deg)}}
 
 .hero.rest,.hero.rest *,.hero.rest *::before,.hero.rest *::after{animation-play-state:paused!important}
+
+svg.ppl *{transform-box:view-box}
+svg.ppl.off *{animation-play-state:paused!important}
+
+.ppl{display:block;width:100%;height:auto;max-width:460px;border-radius:28px;margin-top:26px;box-shadow:0 20px 40px -28px rgba(20,32,51,.4)}
+.squatter>g{animation:ssquat 2.6s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes ssquat{0%,100%{transform:translate(120px,180px) scale(1.42)}50%{transform:translate(120px,196px) scale(1.42)}}
+.squatter .hL{animation:shipL 2.6s cubic-bezier(.77,0,.175,1) infinite}
+.squatter .hR{animation:shipR 2.6s cubic-bezier(.77,0,.175,1) infinite}
+.squatter .kL{animation:skneeL 2.6s cubic-bezier(.77,0,.175,1) infinite}
+.squatter .kR{animation:skneeR 2.6s cubic-bezier(.77,0,.175,1) infinite}
+.squatter .sL{animation:sarmL 2.6s cubic-bezier(.77,0,.175,1) infinite}
+.squatter .sR{animation:sarmR 2.6s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes shipL{50%{transform:rotate(42deg)}}@keyframes shipR{50%{transform:rotate(-42deg)}}
+@keyframes skneeL{50%{transform:rotate(-84deg)}}@keyframes skneeR{50%{transform:rotate(84deg)}}
+@keyframes sarmL{50%{transform:rotate(82deg)}}@keyframes sarmR{50%{transform:rotate(-82deg)}}
+.count text{animation:scount 2.6s ease-in-out infinite;transform-box:fill-box!important;transform-origin:center}
+@keyframes scount{0%,40%{opacity:.25;transform:scale(.9)}55%{opacity:1;transform:scale(1.2)}100%{opacity:.25;transform:scale(.9)}}
+.ppl[data-p=knee] .hF{animation:sflex 3s cubic-bezier(.77,0,.175,1) infinite}
+.ppl[data-p=knee] .kF{animation:sbend 3s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes sflex{0%,15%,100%{transform:none}50%,65%{transform:rotate(-62deg)}}
+@keyframes sbend{0%,15%,100%{transform:none}50%,65%{transform:rotate(88deg)}}
+.physio{animation:slean 3s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes slean{0%,15%,100%{transform:none}50%,65%{transform:translate(-10px,-4px) rotate(-6deg)}}
+.physio .sF,.physio .sB{animation:sreach 3s cubic-bezier(.77,0,.175,1) infinite}
+@keyframes sreach{0%,15%,100%{transform:none}50%,65%{transform:rotate(-22deg)}}
 </style>
 <script>(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('anim')})();</script>
+<script>
+// People figures with jointed arms and legs (shoulder, elbow, hip, knee, head), drawn as SVG.
+// Each site sets its own look with PPL.style({...}).
+window.PPL = (() => {
+  let S = { skin: '#B07246', hair: '#22150E', line: null, lw: 2, ink: '#14213D' };
+  const P = (d, w, c) => `<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  const limb = (d, w, c) => (S.line ? P(d, w + S.lw * 2, S.line) : '') + P(d, w, c || S.skin);
+  const F = c => ` fill="${c}"` + (S.line ? ` stroke="${S.line}" stroke-width="${S.lw}" stroke-linejoin="round"` : '');
+  const shade = c => { if (!/^#[0-9a-f]{6}$/i.test(c)) return c; const n = parseInt(c.slice(1), 16); return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v * .8).toString(16).padStart(2, '0')).join(''); };
+  // joint: outer group is what CSS animates, inner group holds the resting angle
+  const J = (cls, x, y, base, inner) => `<g class="${cls}" style="transform-origin:${x}px ${y}px"><g transform="rotate(${base || 0} ${x} ${y})">${inner}</g></g>`;
+  const at = (x, y, sc, inner, cls, flip) => `<g class="${cls || ''}" style="transform-origin:${x}px ${y}px"><g transform="translate(${x} ${y}) scale(${flip ? -sc : sc} ${sc})">${inner}</g></g>`;
+
+  function faceSide(o) {
+    return `<circle cx="9" cy="-85" r="1.5" fill="${S.ink}"/><path d="M13.4 -84 l1.8 2.6 l-2 .5" stroke="${S.ink}" stroke-width="1.2" fill="none" stroke-linecap="round"/>` + P('M8.5 -78.5 q2.5 1.3 4.2 -.4', 1.5, S.ink);
+  }
+  function hairSide(o) {
+    const hc = o.hairColor || S.hair;
+    if (o.hair === 'long') return `<path d="M-8.5 -84 Q-7 -97 4 -96.5 Q13.5 -96 13.5 -88 Q6 -91 0 -88 Q-3 -80 -6 -66 Q-12 -74 -8.5 -84Z" fill="${hc}"/>`;
+    if (o.hair === 'bun') return `<circle cx="-8" cy="-92" r="5" fill="${hc}"/><path d="M-8.5 -83 Q-7 -97 4 -96.5 Q13.5 -96 13.5 -88 Q5 -90 -2 -86 Q-5 -82 -8 -78Z" fill="${hc}"/>`;
+    return `<path d="M-8.5 -81 Q-7.5 -96.5 4 -96.5 Q13.5 -96 13.5 -88 Q5 -91.5 -2 -86.5 Q-5 -83 -8 -77Z" fill="${hc}"/>`;
+  }
+  function hats(o, cx, top) {
+    let s = '';
+    if (o.cap) s += `<path d="M${cx - 11.5} ${top + 10} Q${cx - 9} ${top - 2} ${cx + 1} ${top - 1} Q${cx + 10} ${top} ${cx + 10.5} ${top + 9}Z" fill="${o.cap}"/><path d="M${cx + 8} ${top + 9} h9" stroke="${o.cap}" stroke-width="3.5" stroke-linecap="round"/>`;
+    if (o.hat) s += `<ellipse cx="${cx}" cy="${top + 4}" rx="18" ry="3.8" fill="${o.hat}"/><path d="M${cx - 9} ${top + 4} Q${cx - 8} ${top - 8} ${cx} ${top - 8} Q${cx + 8} ${top - 8} ${cx + 9} ${top + 4}Z" fill="${o.hat}"/>`;
+    if (o.toque) s += `<path d="M${cx - 10} ${top + 7} L${cx - 11} ${top - 3} Q${cx - 14} ${top - 14} ${cx - 4} ${top - 12} Q${cx} ${top - 20} ${cx + 5} ${top - 12} Q${cx + 14} ${top - 14} ${cx + 11} ${top - 3} L${cx + 10} ${top + 7}Z"${F(o.toque)}/>`;
+    return s;
+  }
+  // Side view, facing right, feet at (0,0), about 100 tall.
+  // o: shirt, pants, shorts, sleeve ('short'|'long'), apron, hair, cap/hat/toque, arms {F:[sh,el], B:[sh,el]}, legs {F:[hip,knee], B:[...]}, hold {F: svg at hand, B: svg}
+  function side(o) {
+    const A = o.arms || {}, L = o.legs || {}, H = o.hold || {}, sk = S.skin;
+    const arm = (k, far) => {
+      const [a, e] = A[k] || [8, -18], up = o.sleeve === 'none' ? sk : o.shirt, lo = o.sleeve === 'long' ? o.shirt : sk, t = c => far ? shade(c) : c;
+      return J('s' + k, 2, -66, a, limb('M2 -66 L2 -52', 6.5, t(up)) + J('e' + k, 2, -52, e, limb('M2 -52 L2 -40.5', 5.6, t(lo)) + `<circle cx="2" cy="-38" r="3.7"${F(t(sk))}/>` + (H[k] || '')));
+    };
+    const leg = (k, far) => {
+      const [h, kn] = L[k] || [0, 0], pa = far ? shade(o.pants || o.shirt) : (o.pants || o.shirt), sh = o.shorts ? (far ? shade(sk) : sk) : pa;
+      return J('h' + k, 0, -42, h, limb('M0 -42 L0 -22', 7.6, pa) + J('k' + k, 0, -22, kn, limb('M0 -22 L0 -5', 6.6, sh) + limb('M-1 -2.5 L8 -2.5', 5, o.shoes || '#2A2320')));
+    };
+    let s = arm('B', 1) + leg('B', 1) + leg('F', 0);
+    s += `<path d="M-7.5 -41 Q-10 -56 -5.5 -70 Q3 -75 9.5 -68 Q10.5 -56 7.5 -41 Z"${F(o.shirt)}/>`;
+    if (o.apron) s += `<path d="M7.5 -63 Q12 -50 10 -27 L-2 -27 Q-1 -45 3 -63Z"${F(o.apron)}/>`;
+    s += `<rect x="-.5" y="-77" width="6" height="8"${F(sk)}/>`;
+    s += J('hd', 2, -74, o.tilt || 0, `<circle cx="3" cy="-85" r="11"${F(sk)}/>` + hairSide(o) + faceSide(o) + hats(o, 2, -96));
+    s += arm('F', 0);
+    return s;
+  }
+  // Front view, feet at (0,0). o: shirt, pants, shorts, skirt, hair ('girl'|'boy'|'man'|'long'), cap/hat/toque, arms {L:[sh,el], R:[...]}, legs {L:[hip,knee], R:[...]}, hold {L,R}
+  function front(o) {
+    const A = o.arms || {}, L = o.legs || {}, H = o.hold || {}, sk = S.skin;
+    const leg = (sx, k) => { const [h, kn] = L[k] || [0, 0], pa = o.pants || sk;
+      return J('h' + k, sx * 6, -42, h, limb(`M${sx * 6} -42 L${sx * 7} -22`, 7.5, pa) + J('k' + k, sx * 7, -22, kn, limb(`M${sx * 7} -22 L${sx * 7} -5`, 6.5, o.shorts ? sk : pa) + `<ellipse cx="${sx * 9}" cy="-2.5" rx="6" ry="3"${F(o.shoes || '#2A2320')}/>`)); };
+    const arm = (sx, k) => { const [a, e] = A[k] || [0, 0], up = o.sleeve === 'none' ? sk : o.shirt, lo = o.sleeve === 'long' ? o.shirt : sk;
+      return J('s' + k, sx * 12, -66, a, limb(`M${sx * 12} -66 L${sx * 15} -52`, 6.5, up) + J('e' + k, sx * 15, -52, e, limb(`M${sx * 15} -52 L${sx * 16} -40.5`, 5.6, lo) + `<circle cx="${sx * 16}" cy="-38" r="3.7"${F(sk)}/>` + (H[k] || ''))); };
+    let s = leg(-1, 'L') + leg(1, 'R');
+    if (o.shorts) s += `<path d="M-12.5 -46 L-12.5 -28 L-1.5 -28 L0 -36 L1.5 -28 L12.5 -28 L12.5 -46Z"${F(o.shorts)}/>`;
+    s += `<rect x="-3.5" y="-76" width="7" height="9"${F(sk)}/>`;
+    s += `<path d="M-13 -69 Q-15 -54 -11 -41 Q0 -37 11 -41 Q15 -54 13 -69 Q0 -73 -13 -69Z"${F(o.shirt)}/>`;
+    if (o.apron) s += `<path d="M-9 -62 L9 -62 L11 -30 L-11 -30Z"${F(o.apron)}/>`;
+    if (o.tapeNeck) s += `<path d="M-9 -70 Q-10 -58 -8 -46 M9 -70 Q10 -58 8 -46" stroke="${o.tapeNeck}" stroke-width="3" fill="none"/>`;
+    s += arm(-1, 'L') + arm(1, 'R');
+    const hc = o.hairColor || S.hair;
+    let h = '';
+    if (o.hair === 'long') h += `<path d="M-13 -84 Q-14 -66 -10 -62 L10 -62 Q14 -66 13 -84Z" fill="${hc}"/>`;
+    h += `<circle cx="0" cy="-86" r="12"${F(sk)}/>`;
+    if (o.hair === 'long' || o.hair === 'girl') h += `<path d="M-12.5 -87 A12.5 12.5 0 0 1 12.5 -87 Q6 -94 0 -91 Q-6 -94 -12.5 -87Z" fill="${hc}"/>`;
+    else if (o.hair) h += `<path d="M-12.5 -87 A12.5 12.5 0 0 1 12.5 -87 Q4 -93 -4 -91 Q-9 -91 -12.5 -87Z" fill="${hc}"/>`;
+    h += `<circle cx="-4.5" cy="-86" r="1.6" fill="${S.ink}"/><circle cx="4.5" cy="-86" r="1.6" fill="${S.ink}"/>` + P('M-4.5 -80.5 q4.5 3.5 9 0', 1.7, S.ink);
+    h += hats(o, 0, -97);
+    s += J('hd', 0, -76, 0, h);
+    return s;
+  }
+  return { style: o => (S = { ...S, ...o }), side, front, at, J, shade, P };
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#finder">Skip to the body map</a>
@@ -295,6 +398,7 @@ footer a{color:#fff}
         <li><b>Test</b><p>We watch how you move and test strength and range in the painful area.</p></li>
         <li><b>Plan</b><p>You leave with a written plan and a few exercises to start at home.</p></li>
       </ol>
+        <svg class="ppl" data-p="knee" role="img" aria-label="Drawing: the physio gently bending a patient's knee on the treatment bench"></svg>
     </div>
   </section>
 
@@ -326,6 +430,7 @@ footer a{color:#fff}
           <li><span class="tape p" aria-hidden="true"></span>Checked and changed at each visit</li>
           <li><span class="tape" aria-hidden="true"></span>Advice for work, sleep and sport</li>
         </ul>
+        <svg class="ppl" data-p="squat" role="img" aria-label="Drawing: a patient doing squats at home"></svg>
       </div>
     </div>
   </section>
@@ -494,5 +599,22 @@ const h=document.documentElement;if(!h.classList.contains('anim'))return;const s
 </script>
 <script>
 (()=>{const h=document.querySelector('.hero');if(!h||!('IntersectionObserver' in window))return;new IntersectionObserver(([e])=>h.classList.toggle('rest',!e.isIntersecting)).observe(h)})();</script>
+<script>
+(()=>{if(!window.PPL)return;
+PPL.style({skin:'#B97A4E',line:null,ink:'#142033'});const {side,front,at}=PPL;
+const SC={
+squat:()=>['0 0 240 190',`<rect width="240" height="190" fill="#fff"/><rect x="40" y="176" width="160" height="8" rx="4" fill="#2B59FF" opacity=".25"/>
+${at(120,180,1.42,front({shirt:'#E0457B',shorts:'#142033',hair:'girl',shoes:'#2B59FF'}),'squatter')}
+<g class="count" font-family="Schibsted Grotesk,sans-serif" font-weight="900" font-size="22" fill="#2B59FF"><text x="198" y="40">8</text></g>`],
+knee:()=>['0 0 320 170',`<rect width="320" height="170" fill="#fff"/><rect y="160" width="320" height="10" fill="#DCE1E8"/>
+<rect x="60" y="108" width="190" height="12" rx="4" fill="#142033"/><path d="M76 120 V160 M234 120 V160" stroke="#142033" stroke-width="6"/><rect x="62" y="96" width="34" height="12" rx="6" fill="#DCE1E8"/>
+<g transform="translate(224 96) rotate(-90) scale(1.25)">${side({shirt:'#2B59FF',shorts:'#142033',hair:'boy',legs:{F:[0,0],B:[0,0]}})}</g>
+${at(262,160,1.35,side({shirt:'#fff',pants:'#142033',hair:'long',arms:{F:[-42,-46],B:[-36,-40]}}),'physio',true)}
+`]
+};
+document.querySelectorAll('svg.ppl[data-p]').forEach(s=>{const f=SC[s.dataset.p];if(!f)return;const [vb,b]=f();s.setAttribute('viewBox',vb);s.innerHTML=b});
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));document.querySelectorAll('svg.ppl').forEach(s=>io.observe(s))}
+})();
+</script>
 </body>
 </html>
